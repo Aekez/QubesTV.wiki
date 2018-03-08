@@ -17,8 +17,12 @@ Currently QubesTV is based on a single dom0 dependency PulseAudio-utils (pactl c
 
 ### 3.1. 
 
-### 3.2. 
-
+### 3.2. Change active Stream with new channel
+Try this beautiful, couple of minutes long, stunning footage of our planet. It can be executed from dom0 into an AppVM. Currently this command "bash" only works if there is an existing Firefox running inside the AppVM. This will eventually get fixed.
+```ruby
+#/bin/sh
+qvm-run QubesTV 'bash -e firefox https://www.youtube.com/watch?v=ChOhcHD8fBA&feature=youtu.be&t=68'
+```
 
 ***
 
