@@ -109,6 +109,9 @@ pactl set-sink-volume 0 100%
 Open Source - Voice Control, https://mycroft.ai/
 More to come soon.
 
+[![](https://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg)](https://www.youtube.com/watch?v=jUJbPR6YXFE&feature=youtu.be&t=41)
+
+
 
 
 ***
