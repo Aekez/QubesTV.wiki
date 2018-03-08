@@ -1,9 +1,9 @@
-## 0. Purpose of this page
+## 1. Purpose of this page
 This page serves a double function as to explaining the details of the inner-workings of QubesTV, as well as a way to see which features are planned or finished. This page is a work-in-progress model, and not everything finished has been uploaded here yet, neither is anything shown here considered finished before release version 1.0 either. QubesTV will be perfected and improved in further future 1.x versions.
 
 ***
 
-## 1. Essential Dependencies
+## 2. Essential Dependencies
 Currently QubesTV is based on a single dom0 dependency PulseAudio-utils (pactl command) to control the sound. Note that this particular package from the official fedora repositories has been confirmed safe to install in dom0. It is normally discouraged to install anything in dom0, but Qubes isn't fully ready to completely lock down dom0. For those of you who are new to Qubes, be careful not to make this a habit, a core principle of Qubes is to keep dom0 as locked down as far possible, however an exception can be made for reliable packages which are trustworthy, and that it makes sense to add it to dom0. In order to control sound in dom0, this package is needed, therefore you must install it to use any of the pactl commands below. 
 
 ```ruby
@@ -14,7 +14,7 @@ Currently QubesTV is based on a single dom0 dependency PulseAudio-utils (pactl c
 ***
 
 
-## 2. Window management scripts
+## 3. Window management scripts
 Remember you can create variations of these examples, be creative if you got special unique needs. There are multiple of ways to put these together. Consult the terminal manual `'man wmctrl'` for further controls.
 ### 2.1. Toggle, full-screen of a specific AppVM Window
 Remember to change Mozilla Firefox to whatever is in your windows title panel, it must be a title that stays the same over time.
@@ -23,14 +23,14 @@ Remember to change Mozilla Firefox to whatever is in your windows title panel, i
 wid=$(xdotool search --name 'Mozilla Firefox')
 wmctrl -i -r $wid -b toggle,fullscreen
 ```
-### 2.2. Active, full-screen
+### 3.2. Active, full-screen of any current active window
 This script, if keybinded, can perform the exact same functionality that alt+space+f (or right clicking on Qubes window panels and click full-screen) does. The usefulness is that you can now modify your own shortcut keys to fullscreen, which is especially handy for a QubesTV without a keyboard prepared on the table.
 ```ruby
 #!/bin/sh
 wmctrl -r :ACTIVE: -b toggle,fullscreen
 ```
 
-### 2.3. Select, maximize/unmaximize window
+### 3.3. Select, maximize/unmaximize window - Target window to trigger with your mouse
 Add, remove, toggle, functionalities are here highlighted. You can mix these with other `wmctrl -b` option configurations.
 ```ruby
 #!/bin/sh
@@ -44,7 +44,7 @@ wmctrl -r :SELECT: -b remove,maximized_vert,maximized_horz
 #!/bin/sh
 wmctrl -r :SELECT: -b toggle,maximized_vert,maximized_horz
 ```
-### 2.4. Active, unmaximize window
+### 3.4. Active, unmaximize window
 ```ruby
 #!/bin/sh
 wmctrl -r :ACTIVE: -b toggle,maximized_vert,maximized_horz
@@ -52,7 +52,7 @@ wmctrl -r :ACTIVE: -b toggle,maximized_vert,maximized_horz
 ***
 
 
-## 3. Sound control scripts
+## 4. Sound control scripts
 This covers from full system sound control, down to how to control specific AppVM sound control, either utilized by keybinds or scripts. 
 ### 3.1. Toggle mute, affects the entire Qubes sound from sink 0.
 
@@ -62,7 +62,7 @@ pactl set-sink-input-mute 0 toggle
 ```
 
 
-### 3.2. Volume control
+### 4.2. Volume control
 Caution, try not to cause a sound explosion of sudden loud volume by accident. Think carefully when using volume control. Safety mechanics might be implemented in the future if possible.
 
 Caution, it can exceed 100% which may give a poor sound experience, harm your speakers, or worse causing hearing damage to your eardrums. Don't use them recklessly.
@@ -85,14 +85,14 @@ pactl set-sink-volume 0 100%
 
 ***
 
-## 3.3. Secure offline Voice control of QubesTV
+## 5. Secure offline Voice control of QubesTV
 Planned for the near-term future.
 
 
 
 ***
 
-## 4. Single click scripts to move Stream windows/sound between screens (testing script, will be changed)
+## 6. Single click scripts to move Stream windows/sound between screens (testing script, will be changed)
 ```ruby
 #!/bin/sh
 wid=$(xdotool search --name 'Mozilla Firefox - Window-1')
@@ -124,7 +124,7 @@ wmctrl -i -r $wid -b add,fullscreen
 
 ***
 
-## 5. Automatic start-up scripts
+## 7. Automatic start-up scripts
 ```ruby
 #!/bin/sh
 qvm-start QubesTV
@@ -142,7 +142,7 @@ wmctrl -i -r $wid -b add,fullscreen
 
 ***
 
-## 7. Creating secure icons for your QubesTV channels
+## 8. Creating secure icons for your QubesTV channels
 
 ### Step 1. Search for icons 
 
@@ -157,7 +157,7 @@ wmctrl -i -r $wid -b add,fullscreen
 
 ***
 
-## 8. Creating your QubesTV remote 
+## 9. Creating your QubesTV remote 
 
 
 
@@ -166,16 +166,16 @@ wmctrl -i -r $wid -b add,fullscreen
 
 ***
 
-## 9. Codec's and video compatibility
+## 10. Codec's and video compatibility
 
 
-### 9.1 Upstream Fedora codec's and compatibility (Firefox)
+### 10.1 Upstream Fedora codec's and compatibility (Firefox)
 
-### 9.2. Upstream Debian codec's and compatibility (Firefox)
+### 10.2. Upstream Debian codec's and compatibility (Firefox)
 
-### 9.3. Upstream Whonix-WS codec's and compatibility (TOR)
+### 10.3. Upstream Whonix-WS codec's and compatibility (TOR)
 
-### 9.4. Quick solution that mostly tends to work, at a privacy cost (Google Chrome)
+### 10.4. Quick solution that mostly tends to work, at a privacy cost (Google Chrome)
 
 
 
