@@ -23,11 +23,11 @@ Remember to change Mozilla Firefox to whatever is in your windows title panel, i
 wid=$(xdotool search --name 'Mozilla Firefox')
 wmctrl -i -r $wid -b toggle,fullscreen
 ```
-### 2.2. Select, full-screen
+### 2.2. Active, full-screen
 This script, if keybinded, can perform the exact same functionality that alt+space+f (or right clicking on Qubes window panels and click full-screen) does. The usefulness is that you can now modify your own shortcut keys to fullscreen, which is especially handy for a QubesTV without a keyboard prepared on the table.
 ```ruby
 #!/bin/sh
-wmctrl -r :TARGET: -b toggle,fullscreen
+wmctrl -r :ACTIVE: -b toggle,fullscreen
 ```
 
 ### 2.3. Select, maximize/unmaximize window
