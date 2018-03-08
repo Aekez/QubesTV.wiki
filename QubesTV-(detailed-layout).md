@@ -20,7 +20,7 @@ Once the issue has been sorted here, 3.1. and 3.2. will hopefully be merged toge
 ```ruby
 qvm-start QubesTV
 wait 
-sleep 5 #important to use wait/sleep combination.
+sleep 5 #important to use wait/sleep combination. Slower CPU warrants longer sleep (need fix).
 qvm-run QubesTV 'xterm -e firefox https://www.address.web/stream/etc.'
 ```
 
@@ -106,7 +106,8 @@ pactl set-sink-volume 0 100%
 ***
 
 ## 6. Secure offline Voice control of QubesTV
-Planned for the near-term future.
+Open Source - Voice Control, https://mycroft.ai/
+More to come soon.
 
 
 
