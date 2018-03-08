@@ -202,6 +202,9 @@ In addition, only numpads have has been tested with the QubesTV, TV-PC remotes a
 
 ### 11.4. Quick solution that mostly tends to work, at a privacy cost (Google Chrome)
 
+***
 
+## 12. QubesTV installer
+Currently this is planned for last, it may be implemented in a later QubesTV version. 
 
 ***
