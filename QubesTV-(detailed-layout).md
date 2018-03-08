@@ -15,7 +15,7 @@ Currently QubesTV is based on a single dom0 dependency PulseAudio-utils (pactl c
 
 
 ## 2. Window management scripts
-Remember you can create variations of these examples, be creative if you got special unique needs. There are multiple of ways to put these together.
+Remember you can create variations of these examples, be creative if you got special unique needs. There are multiple of ways to put these together. Consult the terminal manual `'man wmctrl'` for further controls.
 ### 2.1. Toggle, full-screen of a specific AppVM Window
 Remember to change Mozilla Firefox to whatever is in your windows title panel, it must be a title that stays the same over time.
 ```ruby
@@ -24,22 +24,29 @@ wid=$(xdotool search --name 'Mozilla Firefox')
 wmctrl -i -r $wid -b toggle,fullscreen
 ```
 ### 2.2. Select, full-screen
+This script, if keybinded, can perform the exact same functionality that alt+space+f (or right clicking on Qubes window panels and click full-screen) does. The usefulness is that you can now modify your own shortcut keys to fullscreen, which is especially handy for a QubesTV without a keyboard prepared on the table.
 ```ruby
-wmctrl -r :SELECT: -b toggle,fullscreen
+#!/bin/sh
+wmctrl -r :TARGET: -b toggle,fullscreen
 ```
 
 ### 2.3. Select, maximize/unmaximize window
+Add, remove, toggle, functionalities are here highlighted. You can mix these with other `wmctrl -b` option configurations.
 ```ruby
+#!/bin/sh
 wmctrl -r :SELECT: -b add,maximized_vert,maximized_horz
 ```
 ```ruby
+#!/bin/sh
 wmctrl -r :SELECT: -b remove,maximized_vert,maximized_horz
 ```
 ```ruby
+#!/bin/sh
 wmctrl -r :SELECT: -b toggle,maximized_vert,maximized_horz
 ```
 ### 2.4. Active, unmaximize window
 ```ruby
+#!/bin/sh
 wmctrl -r :ACTIVE: -b toggle,maximized_vert,maximized_horz
 ```
 ***
@@ -87,6 +94,7 @@ Planned for the near-term future.
 
 ## 4. Single click scripts to move Stream windows/sound between screens (testing script, will be changed)
 ```ruby
+#!/bin/sh
 wid=$(xdotool search --name 'Mozilla Firefox - Window-1')
 wmctrl -i -r $wid -b remove,fullscreen
 sleep 0,2
