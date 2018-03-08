@@ -23,6 +23,7 @@ Try this beautiful, couple of minutes long, stunning footage of our planet. It c
 #/bin/sh
 qvm-run QubesTV 'bash -e firefox https://www.youtube.com/watch?v=ChOhcHD8fBA&feature=youtu.be&t=68'
 ```
+YouTube channel and credits: IslandiaME
 
 ***
 
@@ -66,7 +67,7 @@ wmctrl -r :ACTIVE: -b toggle,maximized_vert,maximized_horz
 
 ## 5. Sound control scripts
 This covers from full system sound control, down to how to control specific AppVM sound control, either utilized by keybinds or scripts. 
-### 4.1. Toggle mute, affects the entire Qubes sound from sink 0.
+### 5.1. Toggle mute, affects the entire Qubes sound from sink 0.
 
 ```ruby
 #!/bin/sh
