@@ -175,6 +175,8 @@ Picture is credited to Amazon, seller SimpFun. Disclaimer: This is not a buying 
 
 Pictures is credited to Amazon, seller V VONTAR, FeBite, ProChosen, in that order from left to right. Disclaimer: This is not a buying recommendation, these particular product has not been tested. However, it should give you an idea of what to aim for between the remote possibilities. Furthermore ownership of these pictures goes to Amazon and the selling companies.
 
+In addition, only numpads have has been tested with the QubesTV, TV-PC remotes are currently in general untested as a category solution.
+
 ***
 
 ## 10. Codec's and video compatibility
