@@ -16,7 +16,7 @@ Currently QubesTV is based on a single dom0 dependency PulseAudio-utils (pactl c
 
 ## 3. Window management scripts
 Remember you can create variations of these examples, be creative if you got special unique needs. There are multiple of ways to put these together. Consult the terminal manual `'man wmctrl'` for further controls.
-### 2.1. Toggle, full-screen of a specific AppVM Window
+### 3.1. Toggle, full-screen of a specific AppVM Window
 Remember to change Mozilla Firefox to whatever is in your windows title panel, it must be a title that stays the same over time.
 ```ruby
 #!/bin/sh
@@ -54,7 +54,7 @@ wmctrl -r :ACTIVE: -b toggle,maximized_vert,maximized_horz
 
 ## 4. Sound control scripts
 This covers from full system sound control, down to how to control specific AppVM sound control, either utilized by keybinds or scripts. 
-### 3.1. Toggle mute, affects the entire Qubes sound from sink 0.
+### 4.1. Toggle mute, affects the entire Qubes sound from sink 0.
 
 ```ruby
 #!/bin/sh
