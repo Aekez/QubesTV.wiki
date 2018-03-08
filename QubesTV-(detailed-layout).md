@@ -18,6 +18,7 @@ Currently QubesTV is based on a single dom0 dependency PulseAudio-utils (pactl c
 ### 3.1. Channel selector 
 Once the issue has been sorted here, 3.1. and 3.2. will hopefully be merged together. Meanwhile, you can use this to start up a Qube with a TV stream. It's not perfect, please use 3.2. for proper reliability until this gets fixed. 
 ```ruby
+#!/bin/sh
 qvm-start QubesTV
 wait 
 sleep 5 #important to use wait/sleep combination. Slower CPU warrants longer sleep (need fix).
@@ -27,7 +28,7 @@ qvm-run QubesTV 'xterm -e firefox https://www.address.web/stream/etc.'
 ### 3.2. Change active Stream in AppVM with new channel
 Try this beautiful, couple of minutes long, stunning footage of our planet. It can be executed from dom0 into an AppVM. Currently this command "bash" only works if there is an existing Firefox running inside the AppVM. This will eventually get fixed.
 ```ruby
-#/bin/sh
+#!/bin/sh
 qvm-run QubesTV 'bash -e firefox https://www.youtube.com/watch?v=ChOhcHD8fBA&feature=youtu.be&t=68'
 ```
 YouTube channel and credits: IslandiaME
@@ -89,17 +90,17 @@ Caution, it can exceed 100% which may give a poor sound experience, harm your sp
 
 Volume up by 20% on sink 0. 
 ```ruby
-#/bin/sh
+#!/bin/sh
 pactl set-sink-volume 0 +20%
 ```
 Volume down by 20% on sink 0.
 ```ruby
-#/bin/sh
+#!/bin/sh
 pactl set-sink-volume 0 -20%
 ```
 Instantly set volume at 100% or any preferred value. 
 ```ruby
-#/bin/sh
+#!/bin/sh
 pactl set-sink-volume 0 100%
 ```
 
