@@ -13,24 +13,32 @@ Currently QubesTV is based on a single dom0 dependency PulseAudio-utils (pactl c
 
 ***
 
+## 3. Streaming - Channel control
 
-## 3. Window management scripts
+### 3.1. 
+
+### 3.2. 
+
+
+***
+
+## 4. Window management scripts
 Remember you can create variations of these examples, be creative if you got special unique needs. There are multiple of ways to put these together. Consult the terminal manual `'man wmctrl'` for further controls.
-### 3.1. Toggle, full-screen of a specific AppVM Window
+### 4.1. Toggle, full-screen of a specific AppVM Window
 Remember to change Mozilla Firefox to whatever is in your windows title panel, it must be a title that stays the same over time.
 ```ruby
 #!/bin/sh
 wid=$(xdotool search --name 'Mozilla Firefox')
 wmctrl -i -r $wid -b toggle,fullscreen
 ```
-### 3.2. Active, full-screen of any current active window
+### 4.2. Active, full-screen of any current active window
 This script, if keybinded, can perform the exact same functionality that alt+space+f (or right clicking on Qubes window panels and click full-screen) does. The usefulness is that you can now modify your own shortcut keys to fullscreen, which is especially handy for a QubesTV without a keyboard prepared on the table.
 ```ruby
 #!/bin/sh
 wmctrl -r :ACTIVE: -b toggle,fullscreen
 ```
 
-### 3.3. Select, maximize/unmaximize window - Target window to trigger with your mouse
+### 4.3. Select, maximize/unmaximize window - Target window to trigger with your mouse
 Add, remove, toggle, functionalities are here highlighted. You can mix these with other `wmctrl -b` option configurations.
 ```ruby
 #!/bin/sh
@@ -44,7 +52,7 @@ wmctrl -r :SELECT: -b remove,maximized_vert,maximized_horz
 #!/bin/sh
 wmctrl -r :SELECT: -b toggle,maximized_vert,maximized_horz
 ```
-### 3.4. Active, unmaximize window
+### 4.4. Active, unmaximize window
 ```ruby
 #!/bin/sh
 wmctrl -r :ACTIVE: -b toggle,maximized_vert,maximized_horz
@@ -52,7 +60,7 @@ wmctrl -r :ACTIVE: -b toggle,maximized_vert,maximized_horz
 ***
 
 
-## 4. Sound control scripts
+## 5. Sound control scripts
 This covers from full system sound control, down to how to control specific AppVM sound control, either utilized by keybinds or scripts. 
 ### 4.1. Toggle mute, affects the entire Qubes sound from sink 0.
 
@@ -62,7 +70,7 @@ pactl set-sink-input-mute 0 toggle
 ```
 
 
-### 4.2. Volume control
+### 5.2. Volume control
 Caution, try not to cause a sound explosion of sudden loud volume by accident. Think carefully when using volume control. Safety mechanics might be implemented in the future if possible.
 
 Caution, it can exceed 100% which may give a poor sound experience, harm your speakers, or worse causing hearing damage to your eardrums. Don't use them recklessly.
@@ -85,14 +93,14 @@ pactl set-sink-volume 0 100%
 
 ***
 
-## 5. Secure offline Voice control of QubesTV
+## 6. Secure offline Voice control of QubesTV
 Planned for the near-term future.
 
 
 
 ***
 
-## 6. Single click scripts to move Stream windows/sound between screens (testing script, will be changed)
+## 7. Single click scripts to move Stream windows/sound between screens (testing script, will be changed)
 ```ruby
 #!/bin/sh
 wid=$(xdotool search --name 'Mozilla Firefox - Window-1')
@@ -124,7 +132,7 @@ wmctrl -i -r $wid -b add,fullscreen
 
 ***
 
-## 7. Automatic start-up scripts
+## 8. Automatic start-up scripts
 ```ruby
 #!/bin/sh
 qvm-start QubesTV
@@ -142,7 +150,7 @@ wmctrl -i -r $wid -b add,fullscreen
 
 ***
 
-## 8. Creating secure icons for your QubesTV channels
+## 9. Creating secure icons for your QubesTV channels
 
 ### Step 1. Search for icons 
 
@@ -157,15 +165,15 @@ wmctrl -i -r $wid -b add,fullscreen
 
 ***
 
-## 9. Creating your QubesTV remote 
+## 10. Creating your QubesTV remote 
 
-### 9.1. Numpad Remote
+### 10.1. Numpad Remote
 
 <img src="https://images-na.ssl-images-amazon.com/images/I/61g0iGF%2B--L._SL1000_.jpg" data-canonical-src="" width="200" height="200" />
 
 Picture is credited to Amazon, seller SimpFun. Disclaimer: This is not a buying recommendation, this particular product has not been tested. However, it should give you an idea of what to aim for between the remote possibilities. Furthermore ownership of this pictures goes to Amazon and the selling company.
 
-### 9.2. PC-TV Remote 
+### 10.2. PC-TV Remote 
 
 <img src="https://images-na.ssl-images-amazon.com/images/I/61RP3%2BeKlNL._SL1000_.jpg" data-canonical-src="" width="200" height="200" />
 
@@ -179,16 +187,16 @@ In addition, only numpads have has been tested with the QubesTV, TV-PC remotes a
 
 ***
 
-## 10. Codec's and video compatibility
+## 11. Codec's and video compatibility
 
 
-### 10.1 Upstream Fedora codec's and compatibility (Firefox)
+### 11.1 Upstream Fedora codec's and compatibility (Firefox)
 
-### 10.2. Upstream Debian codec's and compatibility (Firefox)
+### 11.2. Upstream Debian codec's and compatibility (Firefox)
 
-### 10.3. Upstream Whonix-WS codec's and compatibility (TOR)
+### 11.3. Upstream Whonix-WS codec's and compatibility (TOR)
 
-### 10.4. Quick solution that mostly tends to work, at a privacy cost (Google Chrome)
+### 11.4. Quick solution that mostly tends to work, at a privacy cost (Google Chrome)
 
 
 
