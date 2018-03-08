@@ -159,10 +159,21 @@ wmctrl -i -r $wid -b add,fullscreen
 
 ## 9. Creating your QubesTV remote 
 
+### 9.1. Numpad Remote
 
+<img src="https://images-na.ssl-images-amazon.com/images/I/61g0iGF%2B--L._SL1000_.jpg" data-canonical-src="" width="200" height="200" />
 
+Picture is credited to Amazon, seller SimpFun. Disclaimer: This is not a buying recommendation, this particular product has not been tested. However, it should give you an idea of what to aim for between the remote possibilities. Furthermore ownership of this pictures goes to Amazon and the selling company.
 
+### 9.2. PC-TV Remote 
 
+<img src="https://images-na.ssl-images-amazon.com/images/I/61RP3%2BeKlNL._SL1000_.jpg" data-canonical-src="" width="200" height="200" />
+
+<img src="https://images-na.ssl-images-amazon.com/images/I/61qepFuuH%2BL._SL1000_.jpg" data-canonical-src="" width="200" height="200" />
+
+<img src="https://images-na.ssl-images-amazon.com/images/I/71DLX8bb%2BNL._SL1500_.jpg" data-canonical-src="" width="200" height="200" />
+
+Pictures is credited to Amazon, seller V VONTAR, FeBite, ProChosen, in that order from left to right. Disclaimer: This is not a buying recommendation, these particular product has not been tested. However, it should give you an idea of what to aim for between the remote possibilities. Furthermore ownership of these pictures goes to Amazon and the selling companies.
 
 ***
 
