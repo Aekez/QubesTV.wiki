@@ -15,9 +15,16 @@ Currently QubesTV is based on a single dom0 dependency PulseAudio-utils (pactl c
 
 ## 3. Streaming - Channel control
 
-### 3.1. 
+### 3.1. Channel selector 
+Once the issue has been sorted here, 3.1. and 3.2. will hopefully be merged together. Meanwhile, you can use this to start up a Qube with a TV stream. It's not perfect, please use 3.2. for proper reliability until this gets fixed. 
+```ruby
+qvm-start QubesTV
+wait 
+sleep 5 #important to use wait/sleep combination.
+qvm-run QubesTV 'xterm -e firefox https://www.address.web/stream/etc.'
+```
 
-### 3.2. Change active Stream with new channel
+### 3.2. Change active Stream in AppVM with new channel
 Try this beautiful, couple of minutes long, stunning footage of our planet. It can be executed from dom0 into an AppVM. Currently this command "bash" only works if there is an existing Firefox running inside the AppVM. This will eventually get fixed.
 ```ruby
 #/bin/sh
